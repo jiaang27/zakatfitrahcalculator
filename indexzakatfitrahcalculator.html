@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Zakat Fitrah</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="overlay"></div>
+    <header>
+        <h1><i class="fas fa-mosque"></i> Kalkulator Penghitung Zakat Fitrah</h1>
+        <p>Hitung zakat fitrah Anda dengan mudah dan akurat sesuai ajaran Islam.</p>
+    </header>
+
+    <main class="container">
+        <div class="calculator-card">
+            <h2><i class="fas fa-calculator"></i> Kalkulator Zakat Fitrah</h2>
+            
+            <form id="zakatForm">
+                <div class="input-group">
+                    <label for="familyMembers"><i class="fas fa-users"></i> Jumlah Anggota Keluarga</label>
+                    <input type="number" id="familyMembers" min="1" required>
+                </div>
+
+                <div class="zakat-type-group">
+                    <h3>Pilih Jenis Zakat:</h3>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="zakatType" value="beras" checked>
+                            <span class="radio-custom"></span>
+                            Beras (2.5 kg per orang)
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="zakatType" value="uang">
+                            <span class="radio-custom"></span>
+                            Uang (Rp per orang)
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="input-group uang-input" style="display: none;">
+                    <label for="uangPerOrang"><i class="fas fa-money-bill-wave"></i> Nominal Uang per Orang (Rp)</label>
+                    <input type="number" id="uangPerOrang" min="0" step="1000" placeholder="Masukkan harga beras setara 2.5kg">
+                </div>
+
+                <button type="submit" class="hitung-btn">
+                    <i class="fas fa-calculator"></i> Hitung Zakat
+                </button>
+            </form>
+
+            <div id="result" class="result hidden">
+                <h3><i class="fas fa-check-circle"></i> Hasil Perhitungan</h3>
+                <div class="result-content">
+                    <p><span id="totalLabel"></span></p>
+                    <p class="per-person">Per orang: <span id="perPerson"></span></p>
+                </div>
+                <button id="resetBtn" class="reset-btn"><i class="fas fa-redo"></i> Hitung Ulang</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&amp;copy; 2024 Kalkulator Zakat Fitrah. Semoga bermanfaat untuk beribadah.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
